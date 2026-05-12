@@ -8,6 +8,7 @@ import Discover from './pages/Discover';
 import TutorProfile from './pages/TutorProfile';
 import Chat from './pages/Chat';
 import Dashboard from './pages/Dashboard';
+import Session from './pages/Session';
 import './App.css';
 
 function App() {
@@ -23,6 +24,7 @@ function App() {
           <Route path="/tutor/:id" element={<TutorProfile />} />
           <Route path="/chat/:tutorId" element={<Chat />} />
           <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/session/:bookingId" element={<Session />} />
         </Routes>
       </div>
     </Router>

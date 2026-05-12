@@ -6,14 +6,14 @@ SkillBridge is a peer-to-peer online learning platform that allows any individua
 - **Phase 1: Foundation** - ✅ Completed
 - **Phase 2: Core Discovery** - ✅ Completed
 - **Phase 4: Social & Trust** - ✅ Completed
-- **Phase 3: Payments & Sessions** - 📅 Planned (Next)
+- **Phase 3: Payments & Sessions** - ✅ Completed
 - **Phase 5: Future Enhancements** - 📅 Planned
 
 ## 🛠️ Tech Stack
 - **Frontend**: React + Vite, Vanilla CSS (Premium Palette)
 - **Backend**: Node.js + Express (for payments and messaging)
 - **Database & Auth**: Firebase (Auth)
-- **Video Calling**: Jitsi Meet (Planned)
+- **Video Calling**: Jitsi Meet (Embedded)
 
 ## 📦 Features Completed
 
@@ -34,6 +34,11 @@ SkillBridge is a peer-to-peer online learning platform that allows any individua
 - **Chat Moderation**: Automated blocking of emails and phone numbers in chat to prevent payment bypass.
 - **Dashboards**: Basic role-based dashboard for Learners and Tutors.
 - **Reviews & Ratings**: Display of tutor reviews on their profile.
+
+### Phase 3: Payments & Sessions
+- **Mock Payments**: Simulated Razorpay flow in frontend and backend.
+- **Booking Confirmation**: Redirects to live session on successful payment.
+- **Live Video Sessions**: Embedded Jitsi Meet video call page for interactive learning.
 
 ## 🏃‍♂️ How to Run Locally
 

@@ -73,6 +73,33 @@ app.post('/api/chats/:chatId', (req, res) => {
   res.status(201).json(newMessage);
 });
 
+// --- Phase 3: Mock Payments ---
+
+// Create Order
+app.post('/api/payments/create-order', (req, res) => {
+  const { amount, currency } = req.body;
+  
+  // Simulate order creation
+  const mockOrder = {
+    id: `order_mock_${Date.now()}`,
+    amount: amount,
+    currency: currency || 'INR',
+    status: 'created'
+  };
+
+  res.json(mockOrder);
+});
+
+// Verify Payment
+app.post('/api/payments/verify', (req, res) => {
+  const { razorpay_order_id, razorpay_payment_id, razorpay_signature } = req.body;
+  
+  // Simulate verification success
+  // In real implementation, we would verify the signature using crypto
+  
+  res.json({ success: true, message: 'Payment verified successfully (Mock)' });
+});
+
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });

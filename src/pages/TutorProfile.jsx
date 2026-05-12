@@ -50,6 +50,7 @@ const TutorProfile = () => {
   const [selectedSlot, setSelectedSlot] = useState(null);
   const [showModal, setShowModal] = useState(false);
   const [message, setMessage] = useState('');
+  const [isProcessing, setIsProcessing] = useState(false);
 
   if (!tutor) {
     return <div style={{ padding: '2rem', textAlign: 'center' }}>Tutor not found.</div>;
@@ -63,9 +64,55 @@ const TutorProfile = () => {
     setShowModal(true);
   };
 
-  const confirmBooking = () => {
-    alert(`Booking initiated for ${tutor.name} at ${selectedSlot}. Proceeding to payment... (Phase 3)`);
-    setShowModal(false);
+  const confirmBooking = async () => {
+    setIsProcessing(true);
+    try {
+      // 1. Create Order in Backend
+      const response = await fetch('http://localhost:5000/api/payments/create-order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ amount: tutor.price, currency: 'INR' })
+      });
+      const order = await response.json();
+
+      // 2. Simulate Razorpay Checkout Modal
+      const userProceeded = window.confirm(`[MOCK PAYMENT]
+Order ID: ${order.id}
+Amount: ₹${order.amount}
+Tutor: ${tutor.name}
+
+Click OK to simulate successful payment.`);
+
+      if (userProceeded) {
+        // 3. Verify Payment in Backend
+        const verifyResponse = await fetch('http://localhost:5000/api/payments/verify', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            razorpay_order_id: order.id,
+            razorpay_payment_id: `pay_mock_${Date.now()}`,
+            razorpay_signature: 'mock_signature'
+          })
+        });
+        const verifyData = await verifyResponse.json();
+
+        if (verifyData.success) {
+          alert('Payment Successful! Your session is booked.');
+          setShowModal(false);
+          // Redirect to session page (mock booking ID)
+          navigate(`/session/${order.id}`);
+        } else {
+          alert('Payment verification failed.');
+        }
+      } else {
+        alert('Payment cancelled.');
+      }
+    } catch (error) {
+      console.error('Booking error:', error);
+      alert('An error occurred during booking.');
+    } finally {
+      setIsProcessing(false);
+    }
   };
 
   return (
@@ -284,6 +331,7 @@ const TutorProfile = () => {
               </button>
               <button 
                 onClick={confirmBooking}
+                disabled={isProcessing}
                 style={{ 
                   backgroundColor: 'var(--accent-primary)', 
                   color: 'white', 
@@ -291,10 +339,11 @@ const TutorProfile = () => {
                   borderRadius: '0.25rem',
                   border: 'none',
                   fontWeight: '600',
-                  cursor: 'pointer'
+                  cursor: 'pointer',
+                  opacity: isProcessing ? 0.7 : 1
                 }}
               >
-                Proceed to Pay
+                {isProcessing ? 'Processing...' : 'Proceed to Pay'}
               </button>
             </div>
           </div>
