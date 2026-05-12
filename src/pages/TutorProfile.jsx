@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 
 // Mock data (same as Discover page for consistency)
 const mockTutors = {
@@ -11,7 +11,11 @@ const mockTutors = {
     rating: 4.8,
     bio: 'IIT graduate with 5 years of teaching experience. I specialize in competitive exam preparation and building strong foundations in core concepts.',
     photo: 'https://via.placeholder.com/150',
-    availability: ['Mon 10:00 AM', 'Mon 02:00 PM', 'Wed 11:00 AM', 'Fri 04:00 PM']
+    availability: ['Mon 10:00 AM', 'Mon 02:00 PM', 'Wed 11:00 AM', 'Fri 04:00 PM'],
+    reviews: [
+      { id: '1', userName: 'Amit K.', rating: 5, comment: 'Excellent teacher! Cleared all my doubts in calculus.', date: '2026-05-01' },
+      { id: '2', userName: 'Neha S.', rating: 4, comment: 'Very patient and explaining style is good.', date: '2026-04-15' }
+    ]
   },
   '2': {
     name: 'Priya Patel',
@@ -21,7 +25,10 @@ const mockTutors = {
     rating: 4.9,
     bio: 'Professional musician and certified tutor. I have been playing guitar for 12 years and teaching for 6. All levels welcome!',
     photo: 'https://via.placeholder.com/150',
-    availability: ['Tue 04:00 PM', 'Thu 04:00 PM', 'Sat 10:00 AM']
+    availability: ['Tue 04:00 PM', 'Thu 04:00 PM', 'Sat 10:00 AM'],
+    reviews: [
+      { id: '1', userName: 'Rohan M.', rating: 5, comment: 'Great energy! I learned my first song in 2 weeks.', date: '2026-05-05' }
+    ]
   },
   '3': {
     name: 'Rahul Verma',
@@ -31,12 +38,14 @@ const mockTutors = {
     rating: 4.5,
     bio: 'Software engineer teaching coding to beginners. Let\'s build projects together and learn the practical way.',
     photo: 'https://via.placeholder.com/150',
-    availability: ['Sat 11:00 AM', 'Sun 11:00 AM', 'Sun 03:00 PM']
+    availability: ['Sat 11:00 AM', 'Sun 11:00 AM', 'Sun 03:00 PM'],
+    reviews: []
   }
 };
 
 const TutorProfile = () => {
   const { id } = useParams();
+  const navigate = useNavigate();
   const tutor = mockTutors[id];
   const [selectedSlot, setSelectedSlot] = useState(null);
   const [showModal, setShowModal] = useState(false);
@@ -151,24 +160,69 @@ const TutorProfile = () => {
           </div>
         </div>
 
-        {/* Action Button */}
-        <button 
-          onClick={handleBooking}
-          style={{ 
-            width: '100%', 
-            backgroundColor: 'var(--accent-primary)', 
-            color: 'white', 
-            padding: '1rem', 
-            borderRadius: '0.5rem',
-            border: 'none',
-            fontWeight: '700',
-            fontSize: '1.1rem',
-            marginTop: '1rem',
-            cursor: 'pointer'
-          }}
-        >
-          Book a Session
-        </button>
+        {/* Action Buttons */}
+        <div style={{ display: 'flex', gap: '1rem', marginTop: '1rem', marginBottom: '2rem' }}>
+          <button 
+            onClick={handleBooking}
+            style={{ 
+              flex: '2',
+              backgroundColor: 'var(--accent-primary)', 
+              color: 'white', 
+              padding: '1rem', 
+              borderRadius: '0.5rem',
+              border: 'none',
+              fontWeight: '700',
+              fontSize: '1.1rem',
+              cursor: 'pointer'
+            }}
+          >
+            Book a Session
+          </button>
+          <button 
+            onClick={() => navigate(`/chat/${id}`)}
+            style={{ 
+              flex: '1',
+              backgroundColor: 'var(--bg-primary)', 
+              color: 'var(--text-dark)', 
+              padding: '1rem', 
+              borderRadius: '0.5rem',
+              border: '1px solid var(--border)',
+              fontWeight: '700',
+              fontSize: '1.1rem',
+              cursor: 'pointer'
+            }}
+          >
+            Message
+          </button>
+        </div>
+
+        {/* Reviews Section */}
+        <div>
+          <h2 style={{ fontFamily: 'var(--font-heading)', marginBottom: '1rem' }}>Reviews</h2>
+          {tutor.reviews.length === 0 ? (
+            <p style={{ color: 'var(--text-secondary)' }}>No reviews yet.</p>
+          ) : (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+              {tutor.reviews.map(review => (
+                <div key={review.id} style={{ 
+                  padding: '1rem', 
+                  border: '1px solid var(--border)', 
+                  borderRadius: '0.5rem',
+                  backgroundColor: 'var(--bg-primary)'
+                }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
+                    <span style={{ fontWeight: '600', color: 'var(--text-dark)' }}>{review.userName}</span>
+                    <span style={{ color: 'var(--accent)', fontWeight: '700' }}>{'★'.repeat(review.rating)}</span>
+                  </div>
+                  <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem' }}>{review.comment}</p>
+                  <small style={{ color: 'var(--text-secondary)', display: 'block', marginTop: '0.5rem', textAlign: 'right' }}>
+                    {review.date}
+                  </small>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
       </div>
 
       {/* Booking Modal */}

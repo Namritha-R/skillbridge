@@ -6,6 +6,8 @@ import Register from './pages/Register';
 import ProfileSetup from './pages/ProfileSetup';
 import Discover from './pages/Discover';
 import TutorProfile from './pages/TutorProfile';
+import Chat from './pages/Chat';
+import Dashboard from './pages/Dashboard';
 import './App.css';
 
 function App() {
@@ -19,6 +21,8 @@ function App() {
           <Route path="/profile-setup" element={<ProfileSetup />} />
           <Route path="/discover" element={<Discover />} />
           <Route path="/tutor/:id" element={<TutorProfile />} />
+          <Route path="/chat/:tutorId" element={<Chat />} />
+          <Route path="/dashboard" element={<Dashboard />} />
         </Routes>
       </div>
     </Router>

@@ -5,14 +5,14 @@ SkillBridge is a peer-to-peer online learning platform that allows any individua
 ## 🚀 Project Status
 - **Phase 1: Foundation** - ✅ Completed
 - **Phase 2: Core Discovery** - ✅ Completed
-- **Phase 4: Social & Trust** - ⏳ In Progress
-- **Phase 3: Payments & Sessions** - 📅 Planned
+- **Phase 4: Social & Trust** - ✅ Completed
+- **Phase 3: Payments & Sessions** - 📅 Planned (Next)
 - **Phase 5: Future Enhancements** - 📅 Planned
 
 ## 🛠️ Tech Stack
 - **Frontend**: React + Vite, Vanilla CSS (Premium Palette)
-- **Backend**: Node.js + Express (for payments/webhooks)
-- **Database & Auth**: Firebase (Auth, Firestore)
+- **Backend**: Node.js + Express (for payments and messaging)
+- **Database & Auth**: Firebase (Auth)
 - **Video Calling**: Jitsi Meet (Planned)
 
 ## 📦 Features Completed
@@ -29,9 +29,16 @@ SkillBridge is a peer-to-peer online learning platform that allows any individua
 - **Availability Display**: Selectable time slots for bookings.
 - **Booking Modal**: Initial flow to confirm booking details.
 
+### Phase 4: Social & Trust
+- **In-App Messaging**: Real-time chat powered by the Node.js backend (Polling).
+- **Chat Moderation**: Automated blocking of emails and phone numbers in chat to prevent payment bypass.
+- **Dashboards**: Basic role-based dashboard for Learners and Tutors.
+- **Reviews & Ratings**: Display of tutor reviews on their profile.
+
 ## 🏃‍♂️ How to Run Locally
 
 1. Clone the repository.
 2. Install dependencies: `npm install`
 3. Create a `.env` file based on `.env.example` and fill in your Firebase credentials.
-4. Run the development server: `npm run dev`
+4. Start the backend server: `cd backend && node index.js`
+5. Start the frontend dev server: `npm run dev`
