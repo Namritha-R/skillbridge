@@ -1,16 +1,37 @@
-# React + Vite
+# SkillBridge
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+SkillBridge is a peer-to-peer online learning platform that allows any individual to teach or learn any skill through live, interactive sessions.
 
-Currently, two official plugins are available:
+## 🚀 Project Status
+- **Phase 1: Foundation** - ✅ Completed
+- **Phase 2: Core Discovery** - ✅ Completed
+- **Phase 4: Social & Trust** - ⏳ In Progress
+- **Phase 3: Payments & Sessions** - 📅 Planned
+- **Phase 5: Future Enhancements** - 📅 Planned
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 🛠️ Tech Stack
+- **Frontend**: React + Vite, Vanilla CSS (Premium Palette)
+- **Backend**: Node.js + Express (for payments/webhooks)
+- **Database & Auth**: Firebase (Auth, Firestore)
+- **Video Calling**: Jitsi Meet (Planned)
 
-## React Compiler
+## 📦 Features Completed
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Phase 1: Foundation
+- **Project Scaffold**: React + Vite setup.
+- **Design System**: Premium color palette (Soft Cream, Burgundy).
+- **Authentication**: Firebase Auth integration (Login, Register).
+- **Profile Setup**: Basic user profiling after registration.
 
-## Expanding the ESLint configuration
+### Phase 2: Core Discovery
+- **Discover Page**: Search and filter tutors by skill and price.
+- **Tutor Profiles**: View detailed profile of tutors.
+- **Availability Display**: Selectable time slots for bookings.
+- **Booking Modal**: Initial flow to confirm booking details.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 🏃‍♂️ How to Run Locally
+
+1. Clone the repository.
+2. Install dependencies: `npm install`
+3. Create a `.env` file based on `.env.example` and fill in your Firebase credentials.
+4. Run the development server: `npm run dev`
