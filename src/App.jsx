@@ -1,0 +1,28 @@
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import Home from './pages/Home';
+import Login from './pages/Login';
+import Register from './pages/Register';
+import ProfileSetup from './pages/ProfileSetup';
+import Discover from './pages/Discover';
+import TutorProfile from './pages/TutorProfile';
+import './App.css';
+
+function App() {
+  return (
+    <Router>
+      <div className="app-container">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+          <Route path="/profile-setup" element={<ProfileSetup />} />
+          <Route path="/discover" element={<Discover />} />
+          <Route path="/tutor/:id" element={<TutorProfile />} />
+        </Routes>
+      </div>
+    </Router>
+  );
+}
+
+export default App;

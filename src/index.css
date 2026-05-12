@@ -1,0 +1,75 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap');
+
+:root {
+  --font-sans: 'Inter', sans-serif;
+  --font-heading: 'Outfit', sans-serif;
+
+  /* User Requested Palette */
+  --bg-primary: #F7F3ED;       /* Soft Cream */
+  --bg-secondary: #D8C3A5;     /* Sandal Beige */
+  --accent-primary: #6D1F36;   /* Burgundy */
+  --text-dark: #111111;        /* Rich Black */
+  --text-secondary: #6B6B6B;   /* Warm Grey */
+  --surface: #FFFDF9;         /* Soft White */
+  --border: #D9D9D9;          /* Light Grey */
+
+  /* Semantic mappings to match previous setup if possible */
+  --primary: var(--accent-primary);
+  --text-primary: var(--text-dark);
+  
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --glass-bg: rgba(255, 253, 249, 0.8);
+  --glass-border: rgba(217, 217, 217, 0.5);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  color: var(--text-dark);
+  font-weight: 600;
+}
+
+a {
+  color: var(--accent-primary);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: #8B2644; /* Lighter burgundy for hover */
+}
+
+button {
+  cursor: pointer;
+  font-family: var(--font-sans);
+}
+
+/* Glassmorphism utility (adapted for light theme) */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--glass-border);
+  border-radius: 1rem;
+}
+
+/* Gradient text utility (using burgundy) */
+.text-gradient {
+  background: linear-gradient(135deg, var(--accent-primary), #A23B5F);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
