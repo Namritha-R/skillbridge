@@ -130,8 +130,23 @@ Click OK to simulate successful payment.`);
             <h1 style={{ fontFamily: 'var(--font-heading)', color: 'var(--text-dark)', marginBottom: '0.5rem' }}>
               {tutor.name}
             </h1>
-            <div style={{ color: 'var(--accent)', fontWeight: '700', fontSize: '1.2rem', marginBottom: '0.5rem' }}>
-              ★ {tutor.rating}
+            <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', marginBottom: '0.5rem' }}>
+              <div style={{ color: 'var(--accent)', fontWeight: '700', fontSize: '1.2rem' }}>
+                ★ {tutor.rating}
+              </div>
+              <span style={{ 
+                backgroundColor: 'rgba(109, 31, 54, 0.1)', 
+                color: 'var(--accent-primary)', 
+                padding: '0.25rem 0.5rem', 
+                borderRadius: '0.25rem',
+                fontSize: '0.8rem',
+                fontWeight: '600'
+              }}>
+                Group Session
+              </span>
+              <span style={{ color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
+                5/10 spots left
+              </span>
             </div>
             <div style={{ fontWeight: '700', fontSize: '1.5rem', color: 'var(--accent-primary)' }}>
               ₹{tutor.price}/hr

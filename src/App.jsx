@@ -9,6 +9,7 @@ import TutorProfile from './pages/TutorProfile';
 import Chat from './pages/Chat';
 import Dashboard from './pages/Dashboard';
 import Session from './pages/Session';
+import AIChatBot from './components/AIChatBot';
 import './App.css';
 
 function App() {
@@ -26,6 +27,9 @@ function App() {
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/session/:bookingId" element={<Session />} />
         </Routes>
+        
+        {/* Floating AI ChatBot visible on all pages */}
+        <AIChatBot />
       </div>
     </Router>
   );
